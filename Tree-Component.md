@@ -1,8 +1,24 @@
 A tree component, to display hierarchical data.
 
+Displays several `TreeItem` entries recursively. _This recursion approach was based on the [FreeCodeCamp Tree Browser](https://www.youtube.com/watch?v=C1U-KuLmtbs) implementation_.
+
+It keeps three caches ([Sets](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)), one for the `TreeItem` entries, one for the entries that are expanded, and one for the entries that are active.
+
+The cache collections are used to avoid having to iterate all the entries for operations such as "Expand All" and "Collapse All", and _were based on the Vuetify `VTreeView` component implementation_.
+
 ## Requirements
 
 This component utilizes the Cylc `TreeItem` component, as well as Vuetify 1.5 components like `VLayout`, `VFlex`, etc.
+
+## Data
+
+#### `treeItemCache`
+
+Cache of `TreeItem` entries.
+
+#### `activeCache`
+
+Cache of active entries (see prop `activable`).
 
 ## Props
 
