@@ -1,6 +1,6 @@
 A tree component to display hierarchical data.
 
-Displays several `TreeItem` entries recursively. _This recursion approach was based on the [FreeCodeCamp Tree Browser](https://www.youtube.com/watch?v=C1U-KuLmtbs) implementation_.
+Displays several [`TreeItem`](https://github.com/cylc/cylc-ui/wiki/TreeItem-Component) entries recursively. _This recursion approach was based on the [FreeCodeCamp Tree Browser](https://www.youtube.com/watch?v=C1U-KuLmtbs) implementation_.
 
 It keeps three cache collections ([`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)s), one for the `TreeItem` entries, one for the entries that are expanded, and one for the entries that are active.
 
