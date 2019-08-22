@@ -1,3 +1,7 @@
 - [Home](https://github.com/cylc/cylc-ui/wiki)
 - [Components](https://github.com/cylc/cylc-ui/wiki/Components)
+    - Job
+    - Task
+    - Toolbar
     - [Tree](https://github.com/cylc/cylc-ui/wiki/Tree-Component)
+    - [TreeItem](https://github.com/cylc/cylc-ui/wiki/TreeItem-Component)
