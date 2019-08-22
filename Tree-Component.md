@@ -2,7 +2,7 @@ A tree component, to display hierarchical data.
 
 Displays several `TreeItem` entries recursively. _This recursion approach was based on the [FreeCodeCamp Tree Browser](https://www.youtube.com/watch?v=C1U-KuLmtbs) implementation_.
 
-It keeps three cache collections ([Sets](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)), one for the `TreeItem` entries, one for the entries that are expanded, and one for the entries that are active.
+It keeps three cache collections ([`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)s), one for the `TreeItem` entries, one for the entries that are expanded, and one for the entries that are active.
 
 The cache collections are used to avoid having to iterate all the entries for operations such as "Expand All" and "Collapse All", and _were based on the Vuetify `VTreeView` component implementation_.
 
@@ -14,11 +14,27 @@ This component utilizes the Cylc `TreeItem` component, as well as Vuetify 1.5 co
 
 #### `treeItemCache`
 
-Cache of `TreeItem` entries.
+Cache of `TreeItem` entries. Updated whenever a `TreeItem` is added to the `Tree` (or recursively added to another `TreeItem`).
 
 #### `activeCache`
 
-Cache of active entries (see prop [`activable`](#activable)).
+Cache of active entries (see prop [`activable`](#activable)). Updated whenever the `active` data property of a `TreeItem` changes.
+
+#### `expandedCache`
+
+Cache of entries that were expanded (i.e. its children are now displayed to the user) (see data (`expanded`)[`expanded`]). Updated whenever the `expanded` prop property of a `TreeItem` changes.
+
+#### `expanded`
+
+Whether the `TreeItem`s added to the `Tree` must be initially expanded (`true`) or collapsed (`false`).
+
+#### `expandFilter`
+
+A `Function` that is used by the method `expandAll`(#expandAll). When it is not `null`, `expandAll` uses this function to filter what entries are expanded or not.
+
+#### `collapseFilter`
+
+A `Function` that is used by the method `collapseAll`(#collapseAll). When it is not `null`, `collapseAll` uses this function to filter what entries are collapsed or not.
 
 ## Props
 
