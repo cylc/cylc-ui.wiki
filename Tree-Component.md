@@ -117,3 +117,36 @@ Defines the minimum depth of items to be included in the rendered tree. The firs
 
 - type: `Number`
 - default: `0`
+
+## Methods
+
+These methods are used internally by the component. But can be used externally if necessary. There are multiple ways of accessing methods of a component externally, but one of the simplest is to assign a [`ref`](https://vuejs.org/v2/api/#vm-refs) ID to the component when created. And then simply call the method.
+
+Example.
+
+```
+<tree
+    ref="treeComponent1"
+    :workflows="workflowTree"
+    :hoverable="hoverable"
+    :activable="activable"
+    :multiple-active="multipleActive"
+    :min-depth="minDepth"
+></tree>
+```
+
+And then somewhere in your caller code, you can simply use something similar to `<v-btn small @click="$refs.treeComponent1.expandAll()">Expand All</v-btn>`.
+
+#### `expandAll (filter = null)`
+
+Expands all the entries of the `Tree`. If a `filter` is provided, the filter is applied first, and the [`expandedFilter`](#expandedFilter) is updated. The [`expandedCache`](#expandedCache) is properly updated too.
+
+#### `collapseAll (filter = null)`
+
+Collapses all the entries of the `Tree`. If a `filter` is provided, the filter is applied first, and the [`collapsedFilter`](#collapsedFilter) is updated. The [`expandedCache`](#expandedCache) is properly updated too (we only need to keep one cache, as we have the complete set domain values in [`treeItemCache`](#treeItemCache)).
+
+#### Other methods
+
+The component has other methods such as `onTreeItemExpanded`, `onTreeItemCollapsed`, `onTreeItemCreated`, and `onTreeItemClicked`.
+
+These methods react to events from `TreeItem` entries, and are not supposed to be extended or called directly.
