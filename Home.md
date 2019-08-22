@@ -2,6 +2,8 @@ Welcome to the Cylc UI Wiki. The main audience of this documentation are develop
 
 For the Cylc documentation, please visit [the official project home page](https://cylc.github.io).
 
+Use the sidebar to navigate the Wiki. Below sections have helpful tips for writing pages in this Wiki.
+
 ## Writing table of contents
 
 GitHub's Wiki system does not offer a macro or another solution for a table of contents. But you can easily create one.
