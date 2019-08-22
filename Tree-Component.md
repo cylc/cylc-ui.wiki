@@ -38,10 +38,11 @@ The cache collections are used to avoid having to iterate all the entries for op
     - [Marking entries as active, and using methods to expand and collapse entries](#marking-entries-as-active-and-using-methods-to-expand-and-collapse-entries)
     - [Summary information](#summary-information)
 
-
 ## Requirements
 
 This component utilizes the Cylc `TreeItem` component, as well as Vuetify 1.5 components like `VLayout`, `VFlex`, etc.
+
+<small>[Back to the top](#table-of-contents)</small>
 
 ## Data
 
