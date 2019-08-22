@@ -18,7 +18,7 @@ Cache of `TreeItem` entries.
 
 #### `activeCache`
 
-Cache of active entries (see prop `activable`).
+Cache of active entries (see prop [`activable`](#activable)).
 
 ## Props
 
