@@ -124,6 +124,10 @@ Defines the minimum depth of items to be included in the rendered tree. The firs
 
 TODO
 
+## Styles
+
+No styles used in this component.
+
 ## Methods
 
 These methods are used internally by the component. But can be used externally if necessary. There are multiple ways of accessing methods of a component externally, but one of the simplest is to assign a [`ref`](https://vuejs.org/v2/api/#vm-refs) ID to the component when created. And then simply call the method.
@@ -156,6 +160,10 @@ Collapses all the entries of the `Tree`. If a `filter` is provided, the filter i
 The component has other methods such as `onTreeItemExpanded`, `onTreeItemCollapsed`, `onTreeItemCreated`, and `onTreeItemClicked`.
 
 These methods react to events from `TreeItem` entries, and are not supposed to be extended or called directly.
+
+## Unit tests
+
+There are unit tests in the project for basic features such as the prop `minDepth`, and for expanding and collapsing entries.
 
 ## Demo
 
