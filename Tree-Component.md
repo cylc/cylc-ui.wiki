@@ -6,6 +6,37 @@ It keeps three cache collections ([`Set`](https://developer.mozilla.org/en-US/do
 
 The cache collections are used to avoid having to iterate all the entries for operations such as "Expand All" and "Collapse All", and _were based on the Vuetify `VTreeView` component implementation_.
 
+## Table of Contents
+
+- [Requirements](#requirements)
+- [Data](#data)
+    + [`treeItemCache`](#-treeitemcache-)
+    + [`activeCache`](#-activecache-)
+    + [`expandedCache`](#-expandedcache-)
+    + [`expanded`](#-expanded-)
+    + [`expandFilter`](#-expandfilter-)
+    + [`collapseFilter`](#-collapsefilter-)
+- [Props](#props)
+    + [`workflows`](#-workflows-)
+    + [`hoverable`](#-hoverable-)
+    + [`hoverable`](#-hoverable--1)
+    + [`activable`](#-activable-)
+    + [`multipleActive`](#-multipleactive-)
+    + [minDepth](#mindepth)
+- [Slots](#slots)
+- [Styles](#styles)
+- [Methods](#methods)
+    + [`expandAll (filter = null)`](#-expandall--filter---null--)
+    + [`collapseAll (filter = null)`](#-collapseall--filter---null--)
+    + [Other methods](#other-methods)
+- [Unit tests](#unit-tests)
+- [Demo](#demo)
+    + [Simple use case](#simple-use-case)
+    + [Responsive](#responsive)
+    + [Changing the minimum depth](#changing-the-minimum-depth)
+    + [Marking entries as active, and using methods to expand and collapse entries](#marking-entries-as-active--and-using-methods-to-expand-and-collapse-entries)
+    + [Summary information](#summary-information)
+
 ## Requirements
 
 This component utilizes the Cylc `TreeItem` component, as well as Vuetify 1.5 components like `VLayout`, `VFlex`, etc.
