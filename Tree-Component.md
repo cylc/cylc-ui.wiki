@@ -1,4 +1,4 @@
-A tree component, to display hierarchical data.
+A tree component to display hierarchical data.
 
 Displays several `TreeItem` entries recursively. _This recursion approach was based on the [FreeCodeCamp Tree Browser](https://www.youtube.com/watch?v=C1U-KuLmtbs) implementation_.
 
