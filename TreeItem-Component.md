@@ -1,0 +1,1 @@
+An entry in the [`Tree`](https://github.com/cylc/cylc-ui/wiki/Tree-Component) component.
