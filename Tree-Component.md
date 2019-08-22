@@ -161,6 +161,12 @@ Some of these screen shots/casts have been recorded during development, so they 
 
 #### Simple use case
 
+This screen shot displays the `Tree` component rendering test data. Note that the workflow entry is not displayed (i.e. the prop [`minDepth`](#minDepth) was set to `1`).
+
+Also note that cyclepoints use the Cylc `Task` component, but have a certain logic to choose what state represents the whole group (TODO: add link to page explaining logic).
+
+Tasks use the same `Task` component. And jobs use the Cylc `Job` component. Jobs are displayed from the most recent submitted to the oldest. And the host name appears near the job icon (which has a color indicating its state).
+
 ![](https://user-images.githubusercontent.com/304786/63307957-7767e200-c344-11e9-8881-0913e879ea29.png)
 
 #### Responsive
