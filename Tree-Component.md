@@ -40,7 +40,9 @@ A `Function` that is used by the method `collapseAll`(#collapseAll). When it is 
 
 #### `workflows`
 
-The main data structure. It is based on the response of the GraphQL query, but with a few modifications. In order to support recursion in the component, we need a fixed entry with the children nodes. Plus, in order to allow for customization based on the type of the node, it also requires a custom field `__type`.
+The main data structure. It is based on the response of a GraphQL query to retrieve workflows, but with a few modifications to the result.
+
+In order to support recursion in the component, we need a fixed entry with the children nodes. Plus, in order to allow for customization based on the type of the node, it also requires a custom field `__type`.
 
 - type: `Array`
 - required: `true`
