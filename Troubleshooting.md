@@ -64,3 +64,9 @@ export default {
 ![image](https://user-images.githubusercontent.com/304786/87361850-3bbfb180-c5c1-11ea-81e2-59760994599f.png)
 
 You want to minimize when components are updated. They must be updated only when necessary, as otherwise it may cause unnecessary reflows or simply decrease the application performance.
+
+Finally, try using a debugger with the profiler. Either the old `debugger` change in source code, or an IDE debugger (probably better to look at the variables in the stack too).
+
+There are several things that may impact performance. For example, JavaScript may optimize the array access grouping elements of an array together in memory. When you sort the array, you may lose that advantage, and the code can get several times slower. See [this series](http://codeabitwiser.com/2015/01/high-performance-javascript-arrays-pt1/) of articles, for a good example of lower level optimization for JavaScript.
+
+>**NB**: it may get trickier with ES6, TypeScript, Babel, transpilation, etc., to see what is going on in the browser.
