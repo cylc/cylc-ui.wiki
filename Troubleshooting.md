@@ -32,6 +32,10 @@ You should be able to plot the memory pattern too. It is normal that the memory 
 
 There are other things you can look for too when you suspect of memory leaks. Event listeners are common source of memory problems. Detached elements too.
 
+### JSPerf
+
+[JSPerf](https://jsperf.com/) can be used to create test cases for benchmarking performance problems. You just need to find the minimal way to reproduce the issue. Which can be handy for writing a unit test later, to prevent regression :-)
+
 ### Other performance issues
 
 You can have a code problem. Something that prevents objects of being collected.
