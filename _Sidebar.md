@@ -5,3 +5,4 @@
     - Toolbar
     - [Tree](https://github.com/cylc/cylc-ui/wiki/Tree-Component)
     - [TreeItem](https://github.com/cylc/cylc-ui/wiki/TreeItem-Component)
+- [Troubleshooting](https://github.com/cylc/cylc-ui/wiki/Troubleshooting)
