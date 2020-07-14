@@ -1,0 +1,37 @@
+## Performance issues
+
+Most browsers nowadays ship with good tools to help with performance issues in applications. Chrome and Firefox both contain tools to inspect memory and profile execution. There are extra extensions that may be helpful too, such as [Lighthouse](https://chrome.google.com/webstore/detail/lighthouse/blipmdconlkpinefehnmjammfjpmpbjk).
+
+### Browser extensions
+
+Some browser extensions can impact performance. The [vue-devtools](https://github.com/vuejs/vue-devtools) development extension for Vue, for instance, may cause memory leaks, as it holds reference for some objects to show Vuex transactions and components properties.
+
+Check for other extensions, and try a browser in incognito, or in a profile without any extensions.
+
+### Memory
+
+There are many things that may impact the application performance, including memory use. Use the browser development tools to look at how well the application performs.
+
+![image](https://user-images.githubusercontent.com/304786/87372473-b4cc0280-c5db-11ea-8da9-675dd668e7ae.png)
+
+1. test without a running workflow
+2. does the memory issue happens in specific views, or in only certain views?
+3. does it happen with old versions of the UI?
+
+You can also use other tools such as taking snapshots and profiling to accompany the memory use.
+
+![image](https://user-images.githubusercontent.com/304786/87372766-7420b900-c5dc-11ea-8768-3d6b5c4ba6d6.png)
+
+You should be able to plot the memory pattern too. It is normal that the memory use goes up a little. But after a while the [garbage collector](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_Management#Garbage_collection) must have collected some objects, and the memory must go down.
+
+There are other things you can look for too when you suspect of memory leaks. Event listeners are common source of memory problems. Detached elements too.
+
+### Other performance issues
+
+You can have a code problem. Something that prevents objects of being collected.
+
+Or you could have a component that is being updated [too frequently](https://github.com/cylc/cylc-ui/issues/467). Take a look at [extensions](https://github.com/GerardRodes/why-did-you-render) to monitor when components are being rendered.
+
+Vue is great for reactivity. But if you have reactivity where it is not necessary, you may be putting extra load on the browser to monitor things that are not necessary. Each data or computed value used produces an observer/proxy, that keeps looking after objects for changes, and notifying its listeners.
+
+Things like creating [frozen objects](https://stackoverflow.com/questions/44307077/restrict-vue-vuex-reactivity) can be helpful.
