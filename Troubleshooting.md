@@ -35,3 +35,22 @@ Or you could have a component that is being updated [too frequently](https://git
 Vue is great for reactivity. But if you have reactivity where it is not necessary, you may be putting extra load on the browser to monitor things that are not necessary. Each data or computed value used produces an observer/proxy, that keeps looking after objects for changes, and notifying its listeners.
 
 Things like creating [frozen objects](https://stackoverflow.com/questions/44307077/restrict-vue-vuex-reactivity) can be helpful.
+
+For the why-did-you-render extension, you want to copy the `WhyDidYouRender.js` file to somewhere like `src/utils/`. Then import and load it in `App.vue`.
+
+```js
+import WhyDidYouRender from '@/utils/WhyDidYouRender'
+
+// install it as a global mixin
+Vue.mixin(WhyDidYouRender)
+```
+
+Finally, to inspect the component you are inspecting, just add `debug: true` to the object.
+
+```js
+export default {
+  debug: true,
+  name: 'GScan',
+  ...
+}
+```
