@@ -8,6 +8,12 @@ Some browser extensions can impact performance. The [vue-devtools](https://githu
 
 Check for other extensions, and try a browser in incognito, or in a profile without any extensions.
 
+### DOM Reflows
+
+[DOM reflows](https://developers.google.com/speed/docs/insights/browser-reflow) are common source of performance issues. It may require re-designing HTML elements, CSS styles, or changing how JavaScript code changes objects and styles. Things like grouping changes in batches are helpful too.
+
+Most browser extensions are able to display when elements are re-rendered. You want to minimize the number of times that happens, as the event loop of the browser may stay too busy doing that, instead of rendering the elements or reacting to user interactions.
+
 ### Memory
 
 There are many things that may impact the application performance, including memory use. Use the browser development tools to look at how well the application performs.
