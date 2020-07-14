@@ -54,3 +54,7 @@ export default {
   ...
 }
 ```
+
+![image](https://user-images.githubusercontent.com/304786/87361850-3bbfb180-c5c1-11ea-81e2-59760994599f.png)
+
+You want to minimize when components are updated. They must be updated only when necessary, as otherwise it may cause unnecessary reflows or simply decrease the application performance.
