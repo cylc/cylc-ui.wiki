@@ -220,6 +220,50 @@ Example.
 
 And then somewhere in your caller code, you can simply use something similar to `<v-btn small @click="$refs.treeComponent1.expandAll()">Expand All</v-btn>`.
 
+### `filterByTaskName`
+
+A method that returns `true` if the component is configured to filter by names, `false` otherwise.
+
+<small>[Back to top](#table-of-contents)</small>
+
+### `filterByTaskState`
+
+A method that returns `true` if the component is configured to filter by task states, `false` otherwise.
+
+<small>[Back to top](#table-of-contents)</small>
+
+### `filterTasks`
+
+Uses `filterByTaskName` and `filterByTaskState` to check if filters are set. If so, it will clone the filters over to `activeFilters` data varaible, and call `filterNodes` method.
+
+If the filters are not set, and this method is called, it will remove all filters and reset `activeFilters` data.
+
+<small>[Back to top](#table-of-contents)</small>
+
+### `filterNodes (nodes: array)`
+
+Will iterate the list of nodes and call `filterNode`.
+
+<small>[Back to top](#table-of-contents)</small>
+
+### `filterNode (node: {})`
+
+A **recursive** function. For a given node, will keep iterating down its children until it finds a `task-proxy` node.
+
+When that happens, it will filter using the `activeFilters` data. If the `task-proxy` node is filtered, then it will return recursively and trim down branches of the tree that have been completely filtered. In other words, if a branch has `cyclepoint` and/or `family-proxy` nodes whose children `task-proxy` nodes have been removed with the filter, then we remove this branch too.
+
+With that, only the items that pass the filter are displayed. And we don't get empty branches with only `family-proxy` and/or `cyclepoint` nodes.
+
+The filtered nodes are marked in the `treeItemCache` data. This way we can quickly access it again to change the `.filtered` property if necessary.
+
+<small>[Back to top](#table-of-contents)</small>
+
+### `removeAllFilters`
+
+For each item in `treeItemCache` data, we change its property `.filtered` to `true`. This makes the value to pass the `filter()` function, which means the element is displayed in the UI (default behaviour unless filters applied).
+
+<small>[Back to top](#table-of-contents)</small>
+
 #### `expandAll (filter = null)`
 
 Expands all the entries of the `Tree`. If a `filter` is provided, the filter is applied first, and the [`expandedFilter`](#expandedFilter) is updated. The [`expandedCache`](#expandedCache) is properly updated too.
