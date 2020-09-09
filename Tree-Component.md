@@ -40,7 +40,7 @@ The cache collections are used to avoid having to iterate all the entries for op
 
 ## Requirements
 
-This component utilizes the Cylc `TreeItem` component, as well as Vuetify 1.5 components like `VLayout`, `VFlex`, etc.
+This component utilizes the Cylc `TreeItem` component, as well as Vuetify components like `VLayout`, `VFlex`, etc.
 
 <small>[Back to top](#table-of-contents)</small>
 
@@ -81,6 +81,27 @@ A `Function` that is used by the method `expandAll`(#expandAll). When it is not 
 A `Function` that is used by the method `collapseAll`(#collapseAll). When it is not `null`, `collapseAll` uses this function to filter what entries are collapsed or not.
 
 <small>[Back to top](#table-of-contents)</small>
+
+### `tasksFilter`
+
+An object with structure
+
+```js
+tasksFilter: {
+  name: '',
+  states: []
+}
+```
+
+that is used for filtering the tree. This object is bound to UI elements, such as text input field for the name, and a combobox for the filtered states.
+
+But the filter may or may not be applied automatically. At the moment of writing, the user needs to press a button for the filter to be applied, to reduce the impact on the performance of the app.
+
+### `activeFilters`
+
+This has a structure similar to `tasksFilter`. When the user enter values in the UI for the filters, those values are applied to `tasksFilter`. But when the user press the button to apply the filters, we move the filters over to this `activeFilters` data.
+
+This way, the user can modify the filter parameters without changing the currently filtered tree. Until the button to apply the filters is pressed again.
 
 ## Props
 
@@ -169,24 +190,15 @@ When enabled, users will be able to mark multiple entries in the tree as active,
 
 <small>[Back to top](#table-of-contents)</small>
 
-#### minDepth
-
-Defines the minimum depth of items to be included in the rendered tree. The first element in the `workflows` collection has a depth of `0`. Its direct children have depth of `1`, and so on. Entries with depth less than `minDepth` are not displayed, even though its children entries can still be displayed if their depth is greater than `minDepth`.
-
-- type: `Number`
-- default: `0`
-
-<small>[Back to top](#table-of-contents)</small>
-
 ## Slots
 
-TODO
+We use only the default slot.
 
 <small>[Back to top](#table-of-contents)</small>
 
 ## Styles
 
-No styles used in this component.
+See `src/styles/cylc/_tree.scss`
 
 <small>[Back to top](#table-of-contents)</small>
 
@@ -203,7 +215,6 @@ Example.
     :hoverable="hoverable"
     :activable="activable"
     :multiple-active="multipleActive"
-    :min-depth="minDepth"
 ></tree>
 ```
 
@@ -231,7 +242,7 @@ These methods react to events from `TreeItem` entries, and are not supposed to b
 
 ## Unit tests
 
-There are unit tests in the project for basic features such as the prop `minDepth`, and for expanding and collapsing entries.
+There are unit tests in the project for basic features, and for expanding and collapsing entries.
 
 <small>[Back to top](#table-of-contents)</small>
 
@@ -241,7 +252,7 @@ Some of these screen shots/casts have been recorded during development, so they 
 
 #### Simple use case
 
-This screen shot displays the `Tree` component rendering test data. Note that the workflow entry is not displayed (i.e. the prop [`minDepth`](#minDepth) was set to `1`).
+This screen shot displays the `Tree` component rendering test data. Note that the workflow entry is not displayed.
 
 Also note that cyclepoints use the Cylc `Task` component, but have a certain logic to choose what state represents the whole group (TODO: add link to page explaining logic).
 
@@ -256,14 +267,6 @@ Tasks use the same `Task` component. And jobs use the Cylc `Job` component. Jobs
 What the component looks like when rendered in a browser with mobile viewport.
 
 ![](https://user-images.githubusercontent.com/304786/63308221-c4988380-c345-11e9-8ba0-9e5d65d54e7d.png)
-
-<small>[Back to top](#table-of-contents)</small>
-
-#### Changing the minimum depth
-
-When changing the prop `minDepth`, we can prune the tree, showing only children at a certain depth. In this example, jobs have depth equals `3` (workflows are `0`, cyclepoints are `1`, and  tasks are `2`).
-
-![](https://user-images.githubusercontent.com/304786/63308053-da597900-c344-11e9-9787-998026ea7077.png)
 
 <small>[Back to top](#table-of-contents)</small>
 
