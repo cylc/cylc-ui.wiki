@@ -3,7 +3,20 @@ show other components inside "widgets".
 
 ## Adding a new widget
 
+### When is your new widget created?
 
+Widgets are added in the `Workflow.vue` view. This view is bound to a VueRouter route, so it has the lifecycles
+of both a Vue Component (e.g. `beforeUpdate`), and of a VueRouter route (e.g. `beforeRouteEnter`).
+
+By default a `Tree` widget is created and added to the view when it is loaded (`beforeRouteEnter` of a VueRouter
+route). Other widgets are created when the user clicks on a button in the UI. 
+
+The buttons where the user clicks to add new widgets are not in the `Workflow.vue` view, but in the
+`cylc/workflow/Toolbar.vue` component. This component is displayed at the top of the `Workflow` view, and
+has a drop down with the valid widgets to be added to a workflow.
+
+You can now choose whether your new widget is created when the page is loaded, or when the user clicks on a
+widget type.
 
 ### Widget tab title
 
