@@ -1,3 +1,18 @@
+## Where to start?
+
+If you have not figured out where an issue could be in the source code, the following check list might be helpful in starting the troubleshooting process.
+
+- Does it work on different browsers? Firefox, Chrome, Safari? Check [Can I Use](https://caniuse.com/) for browser specific support to features.
+- Does it work if you disable browser extensions? Some extensions like NoScript, uBlock, etc, may disable parts of the UI.
+- Does it work on a different machine? The user could have company policies that are restricting resources in the browser like WebSockets, or other settings like user language, locale, timezone, etc.
+- Anything useful in the browser console? Check the logging levels for INFO/WARN/DEBUG/etc.
+- Anything useful in the network tab? Check if you can see the WebSocket messages to/from the GraphQL backend.
+- Is the version shown in the UI correct? It should appear next to the GScan component, underneath. Confirm it is compatible with the backend version.
+- Any chance there is something wrong with how the UI was installed in the UIS? Maybe a conda issue?
+- Does it make any difference if you try `pip` or `conda`? The packaging in these two is different.
+- Can you start the UI in development mode? That should give you Vue Dev Utils and also the global `window.app` object (our Vue App object, good for tests).
+- Have you tried looking at the performance tab or at the debugger? You can inspect and control how the UI looks or behaves, and step through the execution if necessary.
+
 ## Performance issues
 
 Most browsers nowadays ship with good tools to help with performance issues in applications. Chrome and Firefox both contain tools to inspect memory and profile execution. There are extra extensions that may be helpful too, such as [Lighthouse](https://chrome.google.com/webstore/detail/lighthouse/blipmdconlkpinefehnmjammfjpmpbjk).
