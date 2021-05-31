@@ -170,3 +170,9 @@ describe('GraphiQL', () => {
 ```
 
 Remember to remove it before you commit your code.
+
+### Enable video
+
+If you are not able to see what's wrong with your test from the command line logs, you can change the setting
+in `cypress.json` for `video` to `true`. Then check the `videos` folder and see what's displayed in the
+Cylc UI during the test execution, or if any warning or message is displayed.
