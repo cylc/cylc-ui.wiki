@@ -89,3 +89,84 @@ Finally, try using a debugger with the profiler. Either the old `debugger` chang
 There are several things that may impact performance. For example, JavaScript may optimize the array access grouping elements of an array together in memory. When you sort the array, you may lose that advantage, and the code can get several times slower. See [this series](http://codeabitwiser.com/2015/01/high-performance-javascript-arrays-pt1/) of articles, for a good example of lower level optimization for JavaScript.
 
 >**NB**: it may get trickier with ES6, TypeScript, Babel, transpilation, etc., to see what is going on in the browser.
+
+## e2e tests
+
+Please, start by referring to the Cypress [docs for troubleshooting](https://docs.cypress.io/faq/questions/using-cypress-faq#Why-do-my-Cypress-tests-pass-locally-but-not-in-CI).
+
+In #, the e2e test written passed fine on Firefox. But failed on CI GH actions. GH actions were running with `--headless`, which defaults to `electron` browser, if no other was specified. By following the Cypress docs for troubleshooting, and setting the browser to `chrome`, it was easy to reproduce the issue locally. It printed the following in the logs.
+
+```bash
+  1) GraphiQL
+       should execute a GraphQL query and get a valid response:
+     AssertionError: expected 'Syntax Error: Unexpected <EOF>.' to include 'user|one'
+      at Context.eval (http://localhost:8080/__cypress/tests?p=tests/e2e/specs/graphiql.js:1743:51)
+```
+
+
+### Running a single test
+
+Start the JupyterHub fake server.
+
+```bash
+yarn run serve:jupyterhub
+yarn run v1.22.5
+$ nodemon src/services/mock/json-server.js
+[nodemon] 2.0.7
+[nodemon] to restart at any time, enter `rs`
+[nodemon] watching path(s): *.*
+[nodemon] watching extensions: js,mjs,json
+[nodemon] starting `node src/services/mock/json-server.js`
+JSON Server is running
+```
+
+Now start the Vue dev server using the proxy that forwards requests to the JupyterHub fake server.
+
+```bash
+yarn run serve:vue --mode=offline
+yarn run v1.22.5
+$ vue-cli-service serve --mode offline --mode=offline
+ INFO  Starting development server...
+98% after emitting CopyPlugin
+
+ DONE  Compiled successfully in 30912ms                                                                                                                               4:13:29 PM
+
+
+  App running at:
+  - Local:   http://localhost:8080 
+  - Network: http://192.168.20.3:8080
+
+  Note that the development build is not optimized.
+  To create a production build, run yarn build.
+```
+
+Now you should be able to run a single e2e spec file.
+
+```bash
+npx cross-env CYPRESS_baseUrl=http://localhost:8080/ cypress run --browser chrome --headless --spec "./tests/e2e/specs/graphiql.js" --config-file cypress.json --browser chrome
+```
+
+Cypress does not provide a way to execute a single test of that spec via the command line. If your spec has too many tests, you can modify the test that you want to run using the `.only` modifier. i.e. if your test is
+
+```js
+describe('GraphiQL', () => {
+  it('tests something 1', () => {})
+  it('tests something 2', () => {})
+  it('tests something 3', () => {})
+  it('tests something 4', () => {})
+...
+})
+```
+
+You can run a single test by using the following syntax.
+```js
+describe('GraphiQL', () => {
+  it('tests something 1', () => {})
+  it.only('tests something 2', () => {}) <-- only this one is executed
+  it('tests something 3', () => {})
+  it('tests something 4', () => {})
+...
+})
+```
+
+Remember to remove it before you commit your code.
