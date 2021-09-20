@@ -6,5 +6,6 @@
     - [Tree](https://github.com/cylc/cylc-ui/wiki/Tree-Component)
     - [TreeItem](https://github.com/cylc/cylc-ui/wiki/TreeItem-Component)
     - [Workflow](https://github.com/cylc/cylc-ui/wiki/Workflow-Component)
+- [Development](https://github.com/cylc/cylc-ui/wiki/Development)
 - [Performance](https://github.com/cylc/cylc-ui/wiki/Performance)
 - [Troubleshooting](https://github.com/cylc/cylc-ui/wiki/Troubleshooting)
