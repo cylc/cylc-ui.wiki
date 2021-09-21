@@ -1,5 +1,17 @@
 Notes about Cylc UI development.
 
+## Analyzing UIS deltas
+
+It can be challenging to capture the deltas from the UIS when there are integration issues. If you are working on an issue that requires you to inspect several deltas received, you may find this workflow useful:
+
+1. Remove other components that have subscriptions, like `GScan`. That reduces the number of messages, and if you can still see the bug on another component like the `Tree` view, you already know `GScan` was not part of the problem. You can comment out the component from `Drawer.vue` for instance.
+2. Open a fresh tab using the final URL of the view you want to collect deltas.
+3. Set a `debugger` statement somewhere in the code where the bug happens. For example, if you are working on an issue where a node is missing its parent, you can modify the code using an `if (!parent) { debugger }`.
+4. Start your workflow. Now your view in the browser should start receiving deltas.
+5. Stop the workflow once you see the debugger starting. This way you won't have any more incoming deltas.
+
+At this point you should have every delta collected in the Network tab. Just search by a regex string such as `20010101\|task` (you must escape the `|`). Copy the message somewhere like <https://jsonformatter.org/> to format the JSON delta, and now you should be ready to start inspecting the filtered deltas. Good luck!
+
 ## Debugging with an IDE
 
 You should be able to debug the development build (sourcemaps are not present in production) using the [`debugger` statement](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger). But if you use an IDE that supports running the unit tests, or even running the application, or if you connect to a running browser (Firefox has this option), the debugger may not stop in your breakpoints.
