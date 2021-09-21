@@ -2,7 +2,7 @@ Notes about Cylc UI development.
 
 ## Yarn 3 and node_modules
 
-We upgraded to Yarn 3 but we have not replaced `node_modules` by the [Yarn Plug'N'Play](https://next.yarnpkg.com/features/pnp). That should be possible, but work on that hasn't started yet.
+We upgraded to Yarn 3 but we have not replaced `node_modules` by the [Yarn Plug'N'Play](https://next.yarnpkg.com/features/pnp). That [should be possible](https://github.com/cylc/cylc-ui/pull/653#issuecomment-830984210) but work on that hasn't started yet.
 
 ## Analyzing UIS deltas
 
