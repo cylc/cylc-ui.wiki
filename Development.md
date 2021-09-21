@@ -2,7 +2,7 @@ Notes about Cylc UI development.
 
 ## Analyzing UIS deltas
 
-It can be challenging to capture the deltas from the UIS when there are integration issues. If you are working on an issue that requires you to inspect several deltas received, you may find this workflow useful:
+It can be challenging to capture the deltas from the UIS when there are integration issues. If you are working on [an issue](https://gist.github.com/kinow/817205bbbef7684722fce5cce1939764) that requires you to inspect several deltas received, you may find this workflow useful:
 
 1. Remove other components that have subscriptions, like `GScan`. That reduces the number of messages, and if you can still see the bug on another component like the `Tree` view, you already know `GScan` was not part of the problem. You can comment out the component from `Drawer.vue` for instance.
 2. Open a fresh tab using the final URL of the view you want to collect deltas.
