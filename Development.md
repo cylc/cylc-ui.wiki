@@ -1,5 +1,9 @@
 Notes about Cylc UI development.
 
+## Yarn 3 and node_modules
+
+We upgraded to Yarn 3 but we have not replaced `node_modules` by the [Yarn Plug'N'Play](https://next.yarnpkg.com/features/pnp). That should be possible, but work on that hasn't started yet.
+
 ## Analyzing UIS deltas
 
 It can be challenging to capture the deltas from the UIS when there are integration issues. If you are working on [an issue](https://gist.github.com/kinow/817205bbbef7684722fce5cce1939764) that requires you to inspect several deltas received, you may find this workflow useful:
