@@ -1,5 +1,13 @@
 Notes about Cylc UI development.
 
+## Debugging with an IDE
+
+You should be able to debug the development build (sourcemaps are not present in production) using the [`debugger` statement](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger). But if you use an IDE that supports running the unit tests, or even running the application, or if you connect to a running browser (Firefox has this option), the debugger may not stop in your breakpoints.
+
+This is a known issue with our current sourcemaps configuration. See this note on how to modify one line to get the debugger to work: https://github.com/cylc/cylc-ui/blob/d86f687075b49da1136ff302acbcad58c974d877/vue.config.js#L77-L83
+
+This is useful when you have a unit test and want to set breakpoints in your IDE in some source file like `GScan.vue`.
+
 ## Dependabot
 
 At the moment Dependabot is [still missing](https://github.com/dependabot/dependabot-core/issues/1297) Yarn 2 and Yarn 3 compatibility. We migrated to Yarn 3 due to issues with build & development dependencies ([VuePress](https://github.com/cylc/cylc-ui/pull/651), [Cypress](https://github.com/cylc/cylc-ui/pull/653) on MacOS), which causes the Dependabot bot to fail
