@@ -16,6 +16,81 @@ It can be challenging to capture the deltas from the UIS when there are integrat
 
 At this point you should have every delta collected in the Network tab. Just search by a regex string such as `20010101\|task` (you must escape the `|`). Copy the message somewhere like <https://jsonformatter.org/> to format the JSON delta, and now you should be ready to start inspecting the filtered deltas. Good luck!
 
+## Sending deltas to the UI manually
+
+This is a useful trick if you have the UI with not too many incoming deltas, for example if you are using the offline mode with `yarn run serve` or if you have no running workflows.
+
+In the development mode we expose the `App.vue` component as `window.app`. That gives you direct access to the top level component even without the Vue Dev Utils. Since each component contains properties such as `$store` and `$route` (Vuex and Vue Router respectively) we can use it to send a delta and see what happens with the UI (we can also use `debugger` in some part of the code to debug the UI!)
+
+1. Copy the delta using the network tab, or if you prefer write the delta yourself.
+2. Get the `payload.data` part of the delta, leaving only `{ deltas: { id: ... } }`.
+3. Choose the Vuex action or callback you want to use (e.g. `workflows/applyGScanDeltas`).
+4. Use the pattern `window.app.$store.dispatch($ACTION_CALLBACK, $DELTA)` to send your delta
+
+For example:
+
+```js
+window.app.$store.dispatch('workflows/applyGScanDeltas', {
+  "deltas": {
+    "id": "kinow|749-hilary/run5",
+    "added": {
+      "__typename": "Added"
+    },
+    "updated": {
+      "workflow": {
+          "id": "kinow|749-hilary/run5",
+          "name": "749-hilary/run5",
+          "status": "running",
+          "owner": "kinow",
+          "host": "",
+          "port": 0,
+          "stateTotals": {
+            "waiting": 99,
+            "expired": 1,
+            "preparing": 0,
+            "submit-failed": 0,
+            "submitted": 0,
+            "running": 3,
+            "failed": 0,
+            "succeeded": 79
+          },
+          "latestStateTasks": {
+            "failed": [],
+            "preparing": [
+              "fetch_nc_wind_bl0.20201210T12",
+              "fetch_nc_wind_bl1.20201210T12",
+              "fetch_nc_wind_bl2.20201210T12",
+              "merge_nc_nwpb_aux.20201210T06",
+              "merge_nc_b_wind.20201210T06"
+            ],
+            "submit-failed": [],
+            "submitted": [
+              "fetch_nc_wind_bl2.20201210T12",
+              "fetch_nc_wind_bl1.20201210T12",
+              "fetch_nc_wind_bl0.20201210T12",
+              "merge_nc_nwpb_aux.20201210T06",
+              "merge_nc_b_wind.20201210T06"
+            ],
+            "running": [
+              "fetch_nc_wind_bl0.20201210T12",
+              "fetch_nc_wind_bl1.20201210T12",
+              "fetch_nc_wind_bl2.20201210T12",
+              "merge_nc_nwpb_aux.20201210T06",
+              "merge_nc_b_wind.20201210T06"
+            ]
+          },
+          "__typename": "Workflow"
+        },
+      "__typename": "Updated"
+    },
+    "pruned": {
+      "__typename": "Pruned"
+    },
+    "__typename": "Deltas"
+  }
+})
+```
+
 ## Debugging with an IDE
 
 You should be able to debug the development build (sourcemaps are not present in production) using the [`debugger` statement](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger). But if you use an IDE that supports running the unit tests, or even running the application, or if you connect to a running browser (Firefox has this option), the debugger may not stop in your breakpoints.
