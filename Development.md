@@ -1,4 +1,4 @@
-Notes about Cylc UI development.
+Notes about Cylc UI development. For a higher-level overview of the architecture, take a look at [this Wiki page](https://github.com/cylc/cylc-ui/wiki/Architecture).
 
 ## Yarn 3 and node_modules
 
