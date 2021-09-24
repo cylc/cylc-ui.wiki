@@ -1,5 +1,11 @@
 Notes about Cylc UI development. For a higher-level overview of the architecture, take a look at [this Wiki page](https://github.com/cylc/cylc-ui/wiki/Architecture).
 
+- [Yarn 3 and node_modules](#yarn-3-and-node-modules)
+- [Analyzing UIS deltas](#analyzing-uis-deltas)
+- [Sending deltas to the UI manually](#sending-deltas-to-the-ui-manually)
+- [Debugging with an IDE](#debugging-with-an-ide)
+- [Dependabot](#dependabot)
+
 ## Yarn 3 and node_modules
 
 We upgraded to Yarn 3 but we have not replaced `node_modules` by the [Yarn Plug'N'Play](https://next.yarnpkg.com/features/pnp). That [should be possible](https://github.com/cylc/cylc-ui/pull/653#issuecomment-830984210) but work on that hasn't started yet.
