@@ -1,6 +1,6 @@
 Notes about Cylc UI development. For a higher-level overview of the architecture, take a look at [this Wiki page](https://github.com/cylc/cylc-ui/wiki/Architecture).
 
-- [Yarn 3 and node_modules](#yarn-3-and-node-modules)
+- [Yarn 3 and node_modules](#yarn-3-and-node_modules)
 - [Analyzing UIS deltas](#analyzing-uis-deltas)
 - [Sending deltas to the UI manually](#sending-deltas-to-the-ui-manually)
 - [Debugging with an IDE](#debugging-with-an-ide)
