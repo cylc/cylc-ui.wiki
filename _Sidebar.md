@@ -8,5 +8,5 @@
     - [Workflow](https://github.com/cylc/cylc-ui/wiki/Workflow-Component)
 - [Development](https://github.com/cylc/cylc-ui/wiki/Development)
 - [Performance](https://github.com/cylc/cylc-ui/wiki/Performance)
-- [Vue 3](https://github.com/cylc/cylc-ui/wiki/Vue 3)
+- [Vue 3](https://github.com/cylc/cylc-ui/wiki/Vue%203)
 - [Troubleshooting](https://github.com/cylc/cylc-ui/wiki/Troubleshooting)
