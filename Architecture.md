@@ -6,6 +6,8 @@ This diagram shows an example of how the UI components are organized when you ac
 
 ![cylc-ui-1](https://user-images.githubusercontent.com/304786/134825306-69369955-38fc-49c5-80c4-bccf575de645.png)
 
+The `VMain` component is not in our source code directory. It was left intentionally to show that `Alert.vue` and `Dashboard.vue` both share a parent, and also to point that we have several components in the UI structure that are imported from Vuetify.
+
 The best way to visualize the complete list of components and how they are organized hierarchically is using the Vue Dev Utils browser extension. Note in the Vue Dev Utils screenshot below that it displays the same structure above, but with more components.
 
 ![image](https://user-images.githubusercontent.com/304786/134825318-c6c9aff6-6f38-4b6e-a3d1-d884f850d676.png)
