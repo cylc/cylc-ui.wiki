@@ -1,5 +1,19 @@
 Diagrams about Cylc UI architecture. Useful for other developers, not intended for wider audience.
 
+## Building blocks
+
+The following diagram illustrates the stack used to build Cylc UI. The main library, although not highlighted in the figure, is Vue. Cylc UI is a ES6 Vue application, built with `vue-cli`. It is easier to read the diagram from the bottom up.
+
+![building-blocks](https://user-images.githubusercontent.com/304786/134835182-55430145-722b-4a87-9ef6-c6f360ae1a18.png)
+
+At the bottom of the stack we have the transpiler Babel, which does things like rewriting `const nodeId = node.node?.id` (null coalescing operator, not supported in browsers) to something like `const nodeId = (node.node) ? node.node.id : undefined`. It also transpiles code from libraries like Vuetify (see `babel.config.js`).
+
+webpack is the [bundler](https://medium.com/@gimenete/how-javascript-bundlers-work-1fc0d0caf2da) used by our code. It coordinates `babel`, `sass`, `postcss`, etc., producing the final files of our application.
+
+It is worth opening the GitHub README.md of each of these building tools, if not already familiar with any of them.
+
+In the middle of the diagram we have libraries. At the top of the libraries panel we have Vue libraries such as Vue, VueRouter (navigation), Vuex (UI data store), and Vuetify (UI framework). These are closely related to Vue. Next we have utility libraries such as `lodash` (utilities not found in the JS language), `graphql` (parsing & merging queries), `enumify` (because ES6 doesn't have enums), and `@mdi/js` (material design icons for JS). The penultimate row from the top has just `mitt` (event bus) and `Lumino` (tabbed layout). Finally, we have the two libraries used for communication. Axios is used for REST (e.g. JupyterHub REST API) and ApolloClient is used for GraphQL (e.g. GraphiQL, mutations, subscriptions.)
+
 ## How are components organized in the UI hierarchy?
 
 This diagram shows an example of how the UI components are organized when you access the route `/#/` (the application dashboard) in your browser. Take a look at [`src/router/index.js`](https://github.com/cylc/cylc-ui/blob/master/src/router/index.js) to see what else VueRouter is doing. And for the layout, look at the [`App.vue`](https://github.com/cylc/cylc-ui/blob/master/src/App.vue) computed variables.
