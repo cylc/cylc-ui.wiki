@@ -2,9 +2,13 @@ Diagrams about Cylc UI architecture. Useful for other developers, not intended f
 
 ## Building blocks
 
-The following diagram illustrates the stack used to build Cylc UI. The main library, although not highlighted in the figure, is Vue. Cylc UI is a ES6 Vue application, built with `vue-cli`. It is easier to read the diagram from the bottom up.
+The following diagram illustrates the stack used to build Cylc UI. The main library, although not highlighted in the figure, is Vue. Cylc UI is a ES6 Vue application, built with `vue-cli`.
 
 ![building-blocks](https://user-images.githubusercontent.com/304786/134835182-55430145-722b-4a87-9ef6-c6f360ae1a18.png)
+
+It is easier to read the diagram from the bottom up.
+
+![text69374](https://user-images.githubusercontent.com/304786/134836353-2c35bc72-4c95-472c-97c2-ed5e4d9282cc.png)
 
 At the bottom of the stack we have the transpiler Babel, which does things like rewriting `const nodeId = node.node?.id` (null coalescing operator, not supported in browsers) to something like `const nodeId = (node.node) ? node.node.id : undefined`. It also transpiles code from libraries like Vuetify (see `babel.config.js`).
 
@@ -12,7 +16,17 @@ webpack is the [bundler](https://medium.com/@gimenete/how-javascript-bundlers-wo
 
 It is worth opening the GitHub README.md of each of these building tools, if not already familiar with any of them.
 
+![text87363](https://user-images.githubusercontent.com/304786/134836410-d95b9d26-9c20-470a-bf4f-df65d091fd36.png)
+
 In the middle of the diagram we have libraries. At the top of the libraries panel we have Vue libraries such as Vue, VueRouter (navigation), Vuex (UI data store), and Vuetify (UI framework). These are closely related to Vue. Next we have utility libraries such as `lodash` (utilities not found in the JS language), `graphql` (parsing & merging queries), `enumify` (because ES6 doesn't have enums), and `@mdi/js` (material design icons for JS). The penultimate row from the top has just `mitt` (event bus) and `Lumino` (tabbed layout). Finally, we have the two libraries used for communication. Axios is used for REST (e.g. JupyterHub REST API) and ApolloClient is used for GraphQL (e.g. GraphiQL, mutations, subscriptions.)
+
+At the top of the stack we have the UI components. We used Vuetify to bootstrap the UI development, slowly adding custom components. On the left hand side you have the Vue components we wrote. Some of these components still use Vuetify components and styling (i.e. css).
+
+![rect106110](https://user-images.githubusercontent.com/304786/134836651-adf370e3-3521-49a8-a5e9-154ab54a508b.png)
+
+To the right you have a few Vuetify components that are commonly used.
+
+>NOTE: you may not find the imports of Vuetify components, but that's because we have `vuetify-loader`, which takes care to create the imports on-the-fly as needed. With this, you can simply write `<v-list>` in your template and the `VList` will be automagically imported. In theory it should support [tree-shaking](https://vuetifyjs.com/en/features/treeshaking/) too, but both Vuetify and Lodash were never very well trimmed.
 
 ## How are components organized in the UI hierarchy?
 
