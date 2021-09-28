@@ -1,5 +1,9 @@
 Diagrams about Cylc UI architecture. Useful for other developers, not intended for wider audience.
 
+- [Building blocks](#building-blocks)
+- [How are components organized in the UI hierarchy?](#how-are-components-organized-in-the-ui-hierarchy-)
+- [The UI data store](#the-ui-data-store)
+
 ## Building blocks
 
 The following diagram illustrates the stack used to build Cylc UI. The main library, although not highlighted in the figure, is Vue. Cylc UI is a ES6 Vue application, built with `vue-cli`.
@@ -43,3 +47,5 @@ The best way to visualize the complete list of components and how they are organ
 ![image](https://user-images.githubusercontent.com/304786/134825318-c6c9aff6-6f38-4b6e-a3d1-d884f850d676.png)
 
 >NOTE: there are two Vue extensions in the screenshot above, one for Vue 2 and one for Vue 3. Pay attention to which version you install. Cylc UI is built with Vue 2.
+
+## The UI data store
