@@ -54,5 +54,7 @@ The best way to visualize the complete list of components and how they are organ
 
 ## The UI data store
 
+![cylc-ui-store](https://user-images.githubusercontent.com/304786/135015792-1834377b-f087-4c97-87e5-cdefd06a4fb5.png)
+
 ## GraphQL subscriptions
 
