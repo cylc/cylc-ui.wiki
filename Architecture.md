@@ -54,7 +54,18 @@ The best way to visualize the complete list of components and how they are organ
 
 ## The UI data store
 
+This diagram gives a high level overview of the Cylc UI data store (Vuex states only).
+
 ![cylc-ui-store](https://user-images.githubusercontent.com/304786/135015792-1834377b-f087-4c97-87e5-cdefd06a4fb5.png)
+
+To understand how Vuex works, what are states, actions, and mutations, it is recommended the reading of the following Vuex docs sections:
+
+1. [Introduction - Getting Started](https://vuex.vuejs.org/guide/#the-simplest-store)
+2. [Core Concepts - State](https://vuex.vuejs.org/guide/state.html)
+3. [Core Concepts - Getters](https://vuex.vuejs.org/guide/getters.html)
+4. [Core Concepts - Mutations](https://vuex.vuejs.org/guide/mutations.html)
+5. [Core Concepts - Actions](https://vuex.vuejs.org/guide/actions.html)
+6. [Core Concepts - Modules](https://vuex.vuejs.org/guide/modules.html)
 
 ## GraphQL subscriptions
 
