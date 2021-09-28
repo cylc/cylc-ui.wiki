@@ -2,8 +2,8 @@ Diagrams about Cylc UI architecture. Useful for other developers, not intended f
 
 - [Building blocks](#building-blocks)
 - [How are components organized in the UI hierarchy?](#how-are-components-organized-in-the-ui-hierarchy-)
-- [UI Views](#ui-views)
 - [The UI data store](#the-ui-data-store)
+- [UI Views](#ui-views)
 - [GraphQL subscriptions](#graphql-subscriptions)
 
 ## Building blocks
