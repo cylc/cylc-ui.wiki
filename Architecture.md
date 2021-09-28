@@ -80,6 +80,10 @@ Finally, views (or components) also need to define the `query` property, in eith
 - A list of action names or callbacks (Vuex action/mutation list executed for each GraphQL response message)
 - A list of tear down action names (for when the View or component is removed/destroyed, to clear the UI store, etc)
 
+When you navigate to a URL like `/#/tree/:workflowId` the Cylc Tree View will be a VueRouter view. It will use its navigation guards `beforeRouteEnter` to start a GraphQL subscription using the `Tree` view `query` property. When you type a new URL in your browser like `/#/tree/:anotherWorkflowId` Vue will re-use the component, updating it, but VueRouter view will update the subscription too via the `beforeRouteUpdate` navigation guard. Finally, when you leave the VueRouter view, then it will stop the GraphQL subscription (via the Vue component lifecycle function `beforeDestroy`.)
+
+When you navigate to a URL like `/#/workflows/:workflowId` the Cylc Workflow View will be a VueRouter View. It will also use the navigation guards to tell the `WorkflowService` to start the subscriptions. However, the Workflow View does not have a `query` property. Instead, it uses the JupyterLab `Lumino` component functions to capture when a tab with a View is added or removed, calling the functions to update the subscriptions. So the `Lumino` actions mimic what the navigation guards and Vue component lifecycle functions do.
+
 ## The UI data store
 
 This diagram gives a high level overview of the Cylc UI data store (Vuex states only).
