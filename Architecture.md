@@ -73,7 +73,7 @@ This section revolves around the `Workflow.vue` view and the `WorkflowService`. 
 
 The `WorkflowService` drives the subscription for a Cylc UI View.
 
-The Cylc 8 UI views are VueRouter views (although Vue components are also supported) and use Vue [mixins](https://vuejs.org/v2/guide/mixins.html) to define the expected behavior of Views. The mixins will trigger functions in the `WorkflowService` to start and stop subscriptions.
+In Cylc 8 UI, the Views are VueRouter views (although Vue components are also supported) and use Vue [mixins](https://vuejs.org/v2/guide/mixins.html) to define the expected behavior of Views. The mixins will trigger functions in the `WorkflowService` to start and stop subscriptions.
 
 Not all Cylc UI views need to have a GraphQL subscription. The `Mutation` view, for instance, does not have one. If a view does not need GraphQL, it will require fewer mixins.
 
