@@ -85,6 +85,8 @@ A view like the Tree View, that contains one GraphQL subscription to fetch data 
 - `mixins/subscriptionView` hooks up the VueRouter [navigation guards](https://router.vuejs.org/guide/advanced/navigation-guards.html) with `WorkflowService` functions
 - `mixins/subscription` this mixins is used by the two `subscription*` mixins above, and adds the `ViewState` state and `setAlert` function to the view
 
+![bitmap](https://user-images.githubusercontent.com/304786/135172968-cc3d0d08-acb3-455e-98fb-2ccbd8d95d30.png)
+
 Each Cylc UI View has a `ViewState` that may hold the state of `NO_STATE`, `LOADING`, `ERROR`, or `COMPLETE`. The `mixins/subscription` has a computed `isLoading` property that uses the `ViewState` to return a boolean. The `WorkflowService` updates the `ViewState`.
 
 Finally, views (or components) also need to define the `query` property, in either data or computed sections. This property must have the type `model/SubscriptionQuery`. A `SubscriptionQuery` contains:
