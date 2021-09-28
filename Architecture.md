@@ -2,7 +2,9 @@ Diagrams about Cylc UI architecture. Useful for other developers, not intended f
 
 - [Building blocks](#building-blocks)
 - [How are components organized in the UI hierarchy?](#how-are-components-organized-in-the-ui-hierarchy-)
+- [UI Views](#ui-views)
 - [The UI data store](#the-ui-data-store)
+- [GraphQL subscriptions](#graphql-subscriptions)
 
 ## Building blocks
 
@@ -48,4 +50,9 @@ The best way to visualize the complete list of components and how they are organ
 
 >NOTE: there are two Vue extensions in the screenshot above, one for Vue 2 and one for Vue 3. Pay attention to which version you install. Cylc UI is built with Vue 2.
 
+## UI Views
+
 ## The UI data store
+
+## GraphQL subscriptions
+
