@@ -50,6 +50,21 @@ The best way to visualize the complete list of components and how they are organ
 
 >NOTE: there are two Vue extensions in the screenshot above, one for Vue 2 and one for Vue 3. Pay attention to which version you install. Cylc UI is built with Vue 2.
 
+## The UI data store
+
+This diagram gives a high level overview of the Cylc UI data store (Vuex states only).
+
+![cylc-ui-store](https://user-images.githubusercontent.com/304786/135015792-1834377b-f087-4c97-87e5-cdefd06a4fb5.png)
+
+To understand how Vuex works, what are states, actions, and mutations, it is recommended the reading of the following Vuex docs sections:
+
+1. [Introduction - Getting Started](https://vuex.vuejs.org/guide/#the-simplest-store)
+2. [Core Concepts - State](https://vuex.vuejs.org/guide/state.html)
+3. [Core Concepts - Getters](https://vuex.vuejs.org/guide/getters.html)
+4. [Core Concepts - Mutations](https://vuex.vuejs.org/guide/mutations.html)
+5. [Core Concepts - Actions](https://vuex.vuejs.org/guide/actions.html)
+6. [Core Concepts - Modules](https://vuex.vuejs.org/guide/modules.html)
+
 ## UI Views
 
 This section revolves around the `Workflow.vue` view and the `WorkflowService`. That view utilizes the `Lumino.vue` component to show other views in tabs.
@@ -86,22 +101,9 @@ When you navigate to a URL like `/#/tree/:workflowId` the Cylc Tree View will be
 
 When you navigate to a URL like `/#/workflows/:workflowId` the Cylc Workflow View will be a VueRouter View. It will also use the navigation guards to tell the `WorkflowService` to start the subscriptions. However, the Workflow View does not have a `query` property. Instead, it uses the JupyterLab `Lumino` component functions to capture when a tab with a View is added or removed, calling the functions to update the subscriptions. So the `Lumino` actions mimic what the navigation guards and Vue component lifecycle functions do.
 
+Using Lumino tabs allows you to have multiple Cylc Views in the same VueRouter view. These views may be using different GraphQL queries, but for performance we try to merge the queries when possible. The details on how these queries' subscriptions are handled are detailed in the next section.
+
 >NOTE: See [this issue](https://github.com/cylc/cylc-ui/issues/376) for pending improvements for the Cylc Views
-
-## The UI data store
-
-This diagram gives a high level overview of the Cylc UI data store (Vuex states only).
-
-![cylc-ui-store](https://user-images.githubusercontent.com/304786/135015792-1834377b-f087-4c97-87e5-cdefd06a4fb5.png)
-
-To understand how Vuex works, what are states, actions, and mutations, it is recommended the reading of the following Vuex docs sections:
-
-1. [Introduction - Getting Started](https://vuex.vuejs.org/guide/#the-simplest-store)
-2. [Core Concepts - State](https://vuex.vuejs.org/guide/state.html)
-3. [Core Concepts - Getters](https://vuex.vuejs.org/guide/getters.html)
-4. [Core Concepts - Mutations](https://vuex.vuejs.org/guide/mutations.html)
-5. [Core Concepts - Actions](https://vuex.vuejs.org/guide/actions.html)
-6. [Core Concepts - Modules](https://vuex.vuejs.org/guide/modules.html)
 
 ## GraphQL subscriptions
 
