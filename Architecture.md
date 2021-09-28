@@ -52,11 +52,17 @@ The best way to visualize the complete list of components and how they are organ
 
 ## UI Views
 
-This section revolves around the `Workflow.vue` view. That view utilizes the `Lumino.vue` component to show other views in tabs.
+This section revolves around the `Workflow.vue` view and the `WorkflowService`. That view utilizes the `Lumino.vue` component to show other views in tabs.
 
 >NOTE: Cylc 7 had the concept of Views, like the Tree View, the Graph View, the Dot View, and so it goes. In Cylc 8 UI, the Vue framework has the concept of VueRouter's views. To add to the confusion, the Cylc 7 Tree View is implemented as a Vue component, that is used in a VueRouter view. So note that these terms may be used interchangeably.
 
-The Cylc 8 UI views are VueRouter views (although Vue components are also supported) and use [mixins](https://vuejs.org/v2/guide/mixins.html) to define the expected behavior of views. A view like the Tree view will have the following mixins:
+The `WorkflowService` drives the subscription for a Cylc UI View.
+
+The Cylc 8 UI views are VueRouter views (although Vue components are also supported) and use Vue [mixins](https://vuejs.org/v2/guide/mixins.html) to define the expected behavior of Views. The mixins will trigger functions in the `WorkflowService` to start and stop subscriptions.
+
+Not all Cylc UI views need to have a GraphQL subscription. The `Mutation` view, for instance, does not have one. If a view does not need GraphQL, it will require fewer mixins.
+
+A view like the Tree View, that contains one GraphQL subscription to fetch data to build the tree, will use the following mixins:
 
 - `mixins/index` for the page title (this is for when the view is accessed directly)
 - `mixins/graphql` to define the GraphQL subscription variables (e.g. `workflowId: some/workflow/run1`)
@@ -66,7 +72,13 @@ The Cylc 8 UI views are VueRouter views (although Vue components are also suppor
 
 Each Cylc UI View has a `ViewState` that may hold the state of `NO_STATE`, `LOADING`, `ERROR`, or `COMPLETE`. The `mixins/subscription` has a computed `isLoading` property that uses the `ViewState` to return a boolean. The `WorkflowService` updates the `ViewState`.
 
-The `WorkflowService` drives the subscription for the Cylc UI View.
+Finally, views (or components) also need to define the `query` property, in either data or computed sections. This property must have the type `model/SubscriptionQuery`. A `SubscriptionQuery` contains:
+
+- A GraphQL Query (e.g. `subscription OnWorkflowTreeDeltasData ($workflowId: ID) { ... }`, see `graphql/queries.js`)
+- An object with the GraphQL variables (probably computed via the `mixins/graphql`, may be empty e.g. GScan query)
+- A name (GScan uses a query named `root`, while the TreeView uses `workflow`)
+- A list of action names or callbacks (Vuex action/mutation list executed for each GraphQL response message)
+- A list of tear down action names (for when the View or component is removed/destroyed, to clear the UI store, etc)
 
 ## The UI data store
 
