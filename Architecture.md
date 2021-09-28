@@ -52,6 +52,17 @@ The best way to visualize the complete list of components and how they are organ
 
 ## UI Views
 
+This section revolves around the `Workflow.vue` view. That view utilizes the `Lumino.vue` component to show other views in tabs.
+
+>NOTE: Cylc 7 had the concept of Views, like the Tree View, the Graph View, the Dot View, and so it goes. In Cylc 8 UI, the Vue framework has the concept of VueRouter's views. To add to the confusion, the Cylc 7 Tree View is implemented as a Vue component, that is used in a VueRouter view. So note that these terms may be used interchangeably.
+
+The Cylc 8 UI views are VueRouter views (although Vue components are also supported) and use [mixins](https://vuejs.org/v2/guide/mixins.html) to define the expected behavior of views. A view like the Tree view will have the following mixins:
+
+- `mixins/index` for the page title (this is for when the view is accessed directly)
+- `mixins/graphql` to define the GraphQL subscription variables (e.g. `workflowId: some/workflow/run1`)
+- `mixins/subscriptionComponent` hooks up the Vue component [lifecycle hooks](https://vuejs.org/v2/guide/instance.html#Instance-Lifecycle-Hooks) with `WorkflowService` functions
+- `mixins/subscriptionView` hooks up the VueRouter [navigation guards](https://router.vuejs.org/guide/advanced/navigation-guards.html) with `WorkflowService` functions
+
 ## The UI data store
 
 This diagram gives a high level overview of the Cylc UI data store (Vuex states only).
