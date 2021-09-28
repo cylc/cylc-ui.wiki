@@ -62,6 +62,11 @@ The Cylc 8 UI views are VueRouter views (although Vue components are also suppor
 - `mixins/graphql` to define the GraphQL subscription variables (e.g. `workflowId: some/workflow/run1`)
 - `mixins/subscriptionComponent` hooks up the Vue component [lifecycle hooks](https://vuejs.org/v2/guide/instance.html#Instance-Lifecycle-Hooks) with `WorkflowService` functions
 - `mixins/subscriptionView` hooks up the VueRouter [navigation guards](https://router.vuejs.org/guide/advanced/navigation-guards.html) with `WorkflowService` functions
+- `mixins/subscription` this mixins is used by the two `subscription*` mixins above, and adds the `ViewState` state and `setAlert` function to the view
+
+Each Cylc UI View has a `ViewState` that may hold the state of `NO_STATE`, `LOADING`, `ERROR`, or `COMPLETE`. The `mixins/subscription` has a computed `isLoading` property that uses the `ViewState` to return a boolean. The `WorkflowService` updates the `ViewState`.
+
+The `WorkflowService` drives the subscription for the Cylc UI View.
 
 ## The UI data store
 
