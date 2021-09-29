@@ -8,7 +8,7 @@ Diagrams about Cylc UI architecture. Useful for other developers, not intended f
 
 ## Building blocks
 
-The following diagram illustrates the stack used to build Cylc UI. The main library, although not highlighted in the figure, is Vue. Cylc UI is a ES6 Vue application, built with `vue-cli`.
+The following diagram illustrates the stack used to build Cylc UI. The main library, although not highlighted in the figure, is Vue. Cylc UI is an ES6 Vue application, built with `vue-cli`.
 
 >NOTE: normally you would be working with the webpack, rollerjs, etc, configuration files. But with `vue-cli` the configuration is stored in `vue.config.js` and `vue-cli` will execute webpack/babel/etc for you. The configuration can be kept in `vue.config.js` (e.g. we don't have webpack elsewhere) or in an external file (e.g. we have babel configuration in `babel.config.js`). It's up to the developers to choose.
 
