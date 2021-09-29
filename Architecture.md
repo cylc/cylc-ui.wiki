@@ -111,3 +111,8 @@ Using Lumino tabs allows you to have multiple Cylc Views in the same VueRouter v
 
 ## GraphQL subscriptions
 
+Cylc UI uses [ApolloClient](https://www.apollographql.com/docs/react/) to handle GraphQL queries. In GraphQL, you can pass a query and “watch” for changes to that query. That is known as a Subscription. The only difference being whether you execute a GraphQL query that starts with `query workflows { ... }` or one that starts with `subscription workflows { ... }`.
+
+Not all servers support GraphQL subscription. In fact, Cylc UIS did not support subscriptions initially. That was added in the backend later. Similarly, not all clients support GraphQL subscriptions. We added it later too, by [modifying the transport link](https://github.com/cylc/cylc-ui/blob/de5ca75e61e96419c35a7345291c86d797b8157b/src/graphql/index.js#L129-L150), using [subscriptions-transport-ws](https://github.com/apollographql/subscriptions-transport-ws).
+
+The piece of code responsible to bridge the UI and the UIS is the `WorkflowService`. It is a singleton in the UI, exported to the `Vue` [prototype](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Object_prototypes) as `$workflowService`. I.e. in any instance of `Vue`, like a component or a VueRouter view, you can access the service as `.$workflowService`.
