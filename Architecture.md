@@ -103,6 +103,8 @@ When you navigate to a URL like `/#/tree/:workflowId` the Cylc Tree View will be
 
 When you navigate to a URL like `/#/workflows/:workflowId` the Cylc Workflow View will be a VueRouter View. It will also use the navigation guards to tell the `WorkflowService` to start the subscriptions. However, the Workflow View does not have a `query` property. Instead, it uses the JupyterLab `Lumino` component functions to capture when a tab with a View is added or removed, calling the functions to update the subscriptions. So the `Lumino` actions mimic what the navigation guards and Vue component lifecycle functions do.
 
+![bitmap2](https://user-images.githubusercontent.com/304786/135188112-bc1a95cb-ebee-4b72-b188-4e0c8907c503.png)
+
 Using Lumino tabs allows you to have multiple Cylc Views in the same VueRouter view. These views may be using different GraphQL queries, but for performance we try to merge the queries when possible. The details on how these queries' subscriptions are handled are detailed in the next section.
 
 >NOTE: See [this issue](https://github.com/cylc/cylc-ui/issues/376) for pending improvements for the Cylc Views
