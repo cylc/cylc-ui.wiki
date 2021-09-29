@@ -116,3 +116,31 @@ Cylc UI uses [ApolloClient](https://www.apollographql.com/docs/react/) to handle
 Not all servers support GraphQL subscription. In fact, Cylc UIS did not support subscriptions initially. That was added in the backend later. Similarly, not all clients support GraphQL subscriptions. We added it later too, by [modifying the transport link](https://github.com/cylc/cylc-ui/blob/de5ca75e61e96419c35a7345291c86d797b8157b/src/graphql/index.js#L129-L150), using [subscriptions-transport-ws](https://github.com/apollographql/subscriptions-transport-ws).
 
 The piece of code responsible to bridge the UI and the UIS is the `WorkflowService`. It is a singleton in the UI, exported to the `Vue` [prototype](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Object_prototypes) as `$workflowService`. I.e. in any instance of `Vue`, like a component or a VueRouter view, you can access the service as `.$workflowService`.
+
+`WorkflowService` is responsible for:
+
+- maintaining a list of subscriptions and subscribers (a new subscription will be pending to be started)
+- starting pending subscriptions
+- stop subscriptions without subscribers
+- merging queries of subscriptions with multiple subscribers (i.e. many subscribers with a query that shares a common root)
+
+Each subscriber of the `WorkflowService` will provide a query that contains a name. The name is the key for letting the `WorkflowService` whether a query must be merged or not.
+
+`GScan`, for instance, uses the query named `root`. It is a GraphQL subscription that queries all existing workflows to be displayed in the UI sidebar. `Tree`, on the other hand, uses a query called `workflow` and that is limited to querying the UIS about a single workflow data.
+
+Queries use [GraphQL fragments](https://www.apollographql.com/docs/react/data/fragments/) for simplicity and re-usability. When merging queries, we do not use fragments directly. We will parse the final query, and combine both parsed queries creating a new one. Using fragments in similar queries, however, makes it easier to maintain the GraphQL queries and reduces the risk of bugs due to wrong data requested.
+
+The merging process will raise issues if it cannot merge the queries for many reasons, like:
+
+- incompatible types (you have an argument in one query that is an `Object`, but in the other query it is an `Array`)
+- duplicate fragments (that is not valid for GraphQL)
+- multiple documents (i.e. you have an invalid GraphQL query, with two subscriptions for instance)
+- you used an [`InlineFragment`](https://www.apollographql.com/docs/android/essentials/inline-fragments/) (not supported, but can be added later)
+- you tried to combine a query and a subscription
+- you tried to combine a query and a fragment
+- you used different enums (we are not able to merge them at the moment)
+- you have different variables (to avoid issues where you have 2 queries for 1 workflow, but you specified two different workflow IDs in the variables, for instance)
+- you have a GraphQL value that is not supported (we support native types like ints/floats/text, Objects, nulls, List values, etc)
+- ...
+
+When data is received from a GraphQL subscription, the `WorkflowService` will then call the callbacks of each subscribers passing the received data to the callback. From that point forward, it will probably process the data and update the UI store. Components will react to the changes to the store data, and the UI will appear to be magically updated :)
