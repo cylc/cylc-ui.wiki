@@ -1,7 +1,7 @@
 Diagrams about Cylc UI architecture. Useful for other developers, not intended for wider audience.
 
 - [Building blocks](#building-blocks)
-- [How are components organized in the UI hierarchy?](#how-are-components-organized-in-the-ui-hierarchy-)
+- [Layout of Components in the UI](#layout-of-components-in-the-ui)
 - [The UI data store](#the-ui-data-store)
 - [UI Views](#ui-views)
 - [GraphQL subscriptions](#graphql-subscriptions)
@@ -36,7 +36,7 @@ To the right you have a few Vuetify components that are commonly used.
 
 >NOTE: you may not find the imports of Vuetify components, but that's because we have `vuetify-loader`, which takes care to create the imports on-the-fly as needed. With this, you can simply write `<v-list>` in your template and the `VList` will be automagically imported. In theory it should support [tree-shaking](https://vuetifyjs.com/en/features/treeshaking/) too, but both Vuetify and Lodash were never very well trimmed.
 
-## How are components organized in the UI hierarchy?
+## Layout of Components in the UI
 
 This diagram shows an example of how the UI components are organized when you access the route `/#/` (the application dashboard) in your browser. Take a look at [`src/router/index.js`](https://github.com/cylc/cylc-ui/blob/master/src/router/index.js) to see what else VueRouter is doing. And for the layout, look at the [`App.vue`](https://github.com/cylc/cylc-ui/blob/master/src/App.vue) computed variables.
 
