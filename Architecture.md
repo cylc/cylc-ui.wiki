@@ -124,6 +124,8 @@ The piece of code responsible to bridge the UI and the UIS is the [`WorkflowServ
 - stop subscriptions without subscribers
 - [merging queries](https://github.com/cylc/cylc-ui/blob/de5ca75e61e96419c35a7345291c86d797b8157b/src/graphql/merge.js) of subscriptions with multiple subscribers (i.e. many subscribers with a query that shares a common root)
 
+![bitmap](https://user-images.githubusercontent.com/304786/135360041-feaa73d7-78e0-45f5-9c7a-ea34938347bb.png)
+
 Each subscriber of the `WorkflowService` will provide a query that contains a name. The name is the key for letting the `WorkflowService` whether a query must be merged or not.
 
 `GScan`, for instance, uses the query named `root`. It is a GraphQL subscription that queries all existing workflows to be displayed in the UI sidebar. `Tree`, on the other hand, uses a query called `workflow` and that is limited to querying the UIS about a single workflow data.
