@@ -1,4 +1,5 @@
 - [Home](https://github.com/cylc/cylc-ui/wiki)
+- [Directives](https://github.com/cylc/cylc-ui/wiki/Directives)
 - [Components](https://github.com/cylc/cylc-ui/wiki/Components)
     - Job
     - Task
