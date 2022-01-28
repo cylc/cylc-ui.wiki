@@ -12,4 +12,4 @@
 - [Performance](https://github.com/cylc/cylc-ui/wiki/Performance)
 - [Vue 3](https://github.com/cylc/cylc-ui/wiki/Vue%203)
 - [Troubleshooting](https://github.com/cylc/cylc-ui/wiki/Troubleshooting)
-- [Dependabot / updating dependencies](https://github.com/cylc/cylc-ui/wiki/Dependabot-and-updating-dependencies)
+- [Dependabot / updating dependencies](https://github.com/cylc/cylc-ui/wiki/Development#dependabot)
