@@ -1,1 +1,0 @@
-Dependabot has an issue with the Yarn lock file. The way to incorporate its dependency bumps is to take the changes to `package.json` only (might as well batch all the changes in the open Dependabot PRs) and do `yarn install` locally to update the `yarn.lock` file. Then open a PR with these changes.
