@@ -105,17 +105,20 @@ This is a known issue with our current sourcemaps configuration. See this note o
 
 This is useful when you have a unit test and want to set breakpoints in your IDE in some source file like `GScan.vue`.
 
-## Dependabot
+#### Debugging unit tests in VSCode
 
-At the moment Dependabot is [still missing](https://github.com/dependabot/dependabot-core/issues/1297) Yarn 2 and Yarn 3 compatibility. We migrated to Yarn 3 due to issues with build & development dependencies ([VuePress](https://github.com/cylc/cylc-ui/pull/651), [Cypress](https://github.com/cylc/cylc-ui/pull/653) on MacOS), which causes the Dependabot bot to fail
-to create ready-to-merge pull requests.
+VSCode should automatically pick up on the `package.json` configured test tasks.
+1. Set `config.devtool('eval-source-map')` in `vue.config.js` as mentioned above
+1. Add a red dot breakpoint by clicking in the gutter
+1. Go to the "Run and Debug" sidebar panel and click the dropdown and choose "Node.js..."
+  
+    ![image](https://user-images.githubusercontent.com/61982285/183090972-5cb6f77e-c7f4-4136-ab70-d9cf722af59c.png)
 
-To work around this issue, you can do the following locally (might as well batch all the changes in the open Dependabot PRs):
+1. Choose the unit test task
+1. Wait for it to build and drop you into the breakpoint
 
-- Apply the changes to `package.json` only
-- Run `yarn install` to update the `yarn.lock` file
-- Open a PR with these changes
+## Dependency updates
 
-Now wait for the bot to pick up your changes, and if CI is OK it should be good to go. There are some dependencies that cannot be updated due to compatibility issues with Vue, Vuetify, Vue-CLI, sass, etc. So waiting for CI before merging is always a good idea.
+At the moment Dependabot is [still missing](https://github.com/dependabot/dependabot-core/issues/1297) Yarn 2 and Yarn 3 compatibility. So we now use [Rennovate](https://github.com/apps/renovate) to handle Yarn dependencies (Dependabot still does GitHub Actions dependencies).
 
-If the dependency changed is Vue, Vuetify, or another library you consider important or unstable (e.g. version 0.xx) it might be a good idea to check out the pull request locally, build for production (`yarn run build`), and have a quick navigation in the UI. Look for errors in the browser console too.
+For Renovate pull requests, if CI passes it should be good to go. However, there will be some dependencies that cannot be updated due to compatibility issues with Vue, Vuetify, Vue-CLI, sass, etc. If the dependency changed is Vue, Vuetify, or another library you consider important or unstable (e.g. version 0.xx), **it might be a good idea** to check out the pull request locally, build for production (`yarn run build`), and have a quick navigation in the UI. Look for errors in the browser console too.
