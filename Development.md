@@ -114,7 +114,7 @@ VSCode should automatically pick up on the `package.json` configured test tasks.
   
     ![image](https://user-images.githubusercontent.com/61982285/183090972-5cb6f77e-c7f4-4136-ab70-d9cf722af59c.png)
 
-1. Choose the unit test task
+1. Choose the unit test task and then click the play button
 1. Wait for it to build and drop you into the breakpoint
 
 ## Dependency updates
