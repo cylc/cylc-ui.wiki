@@ -74,7 +74,6 @@ Additionally there are three indexes prefixed with a `$` dollar sign:
   Stored on workflow nodes, this is populated with `Task` nodes (aka `TaskDef` objects in cylc-flow).
 * `$edges`
   Stored on workflow nodes, this is populated with `Edge` nodes (aka graph edges).
-```
 
 Finally there is a secondary tree present in cycle nodes which contains the family inheritance structure called `familyTree`.
 
