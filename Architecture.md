@@ -52,9 +52,33 @@ The best way to visualize the complete list of components and how they are organ
 
 ## The UI data store
 
-This diagram gives a high level overview of the Cylc UI data store (Vuex states only).
+The Cylc "views" (e.g. Tree, Graph, Table, etc) get their data from the "central data store". This data store is maintained by the "workflow service" and kept up to date with each update as it is received.
 
-![cylc-ui-store](https://user-images.githubusercontent.com/304786/135015792-1834377b-f087-4c97-87e5-cdefd06a4fb5.png)
+The store is implemented with Vuex and stores it's information in a tree:
+
+```
+* user
+  * workflow-part
+    * workflow
+      * cycle
+        * task
+          * job
+```
+
+Additionally there are three indexes prefixed with a `$` dollar sign:
+
+
+* `$index`
+  Stored at the top level of the tree, this contains a mapping of every ID stored to its node in the tree.
+* `$namespaces`
+  Stored on workflow nodes, this is populated with `Task` nodes (aka `TaskDef` objects in cylc-flow).
+* `$edges`
+  Stored on workflow nodes, this is populated with `Edge` nodes (aka graph edges).
+```
+
+Finally there is a secondary tree present in cycle nodes which contains the family inheritance structure called `familyTree`.
+
+To filter nodes from the store use the `getNodes` getter. If your view requires different sorting or data structure, use computed properties to reactively reshape the data to fit. If computed methods are too difficult to manage, e.g. for efficiency reasons, the view can register a local callback enabling it to intercept incoming data in order to maintain its own local store. Note this should be a last resort.
 
 To understand how Vuex works, what are states, actions, and mutations, it is recommended the reading of the following Vuex docs sections:
 
