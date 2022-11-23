@@ -176,3 +176,9 @@ Remember to remove it before you commit your code.
 If you are not able to see what's wrong with your test from the command line logs, you can change the setting
 in `cypress.json` for `video` to `true`. Then check the `videos` folder and see what's displayed in the
 Cylc UI during the test execution, or if any warning or message is displayed.
+
+## Unit tests
+
+### TypeError: Cannot read properties of undefined (reading 'components')
+
+This is a bogus error. Try running `yarn test:unit` again.
