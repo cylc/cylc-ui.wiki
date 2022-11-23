@@ -146,30 +146,21 @@ Now you should be able to run a single e2e spec file.
 npx cross-env CYPRESS_baseUrl=http://localhost:8080/ cypress run --browser chrome --headless --spec "./tests/e2e/specs/graphiql.js" --config-file cypress.json --browser chrome
 ```
 
-Cypress does not provide a way to execute a single test of that spec via the command line. If your spec has too many tests, you can modify the test that you want to run using the `.only` modifier. i.e. if your test is
-
-```js
-describe('GraphiQL', () => {
-  it('tests something 1', () => {})
-  it('tests something 2', () => {})
-  it('tests something 3', () => {})
-  it('tests something 4', () => {})
-...
-})
-```
-
-You can run a single test by using the following syntax.
-```js
-describe('GraphiQL', () => {
-  it('tests something 1', () => {})
-  it.only('tests something 2', () => {}) <-- only this one is executed
-  it('tests something 3', () => {})
-  it('tests something 4', () => {})
+Cypress does not provide a way to execute a single test of that spec via the command line. If your spec has too many tests, you can modify the test that you want to run using the `.only` modifier:
+```diff
+ describe('GraphiQL', () => {
+   it('tests something 1', () => {})
+-   it('tests something 2', () => {})
++   it.only('tests something 2', () => {})
+   it('tests something 3', () => {})
+   it('tests something 4', () => {})
 ...
 })
 ```
 
 Remember to remove it before you commit your code.
+
+You can use it multiple times to select several tests to run. And you can use it on a `describe` block too.
 
 ### Enable video
 
