@@ -99,23 +99,18 @@ window.app.$store.dispatch('workflows/applyGScanDeltas', {
 
 ## Debugging with an IDE
 
-You should be able to debug the development build (sourcemaps are not present in production) using the [`debugger` statement](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger). But if you use an IDE that supports running the unit tests, or even running the application, or if you connect to a running browser (Firefox has this option), the debugger may not stop in your breakpoints.
-
-This is a known issue with our current sourcemaps configuration. See this note on how to modify one line to get the debugger to work: https://github.com/cylc/cylc-ui/blob/d86f687075b49da1136ff302acbcad58c974d877/vue.config.js#L77-L83
-
-This is useful when you have a unit test and want to set breakpoints in your IDE in some source file like `GScan.vue`.
+You should be able to debug the development build (sourcemaps are not present in production) using the [`debugger` statement](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger).
 
 #### Debugging unit tests in VSCode
 
-VSCode should automatically pick up on the `package.json` configured test tasks.
-1. Set `config.devtool('eval-source-map')` in `vue.config.js` as mentioned above
+You can open the JavaScript debug terminal and run the test file in it.
+
 1. Add a red dot breakpoint by clicking in the gutter
-1. Go to the "Run and Debug" sidebar panel and click the dropdown and choose "Node.js..."
+1. Go to the "Run and Debug" sidebar panel and click the dropdown and choose "JavaScript debug terminal", then click the play button
   
     ![image](https://user-images.githubusercontent.com/61982285/183090972-5cb6f77e-c7f4-4136-ab70-d9cf722af59c.png)
 
-1. Choose the unit test task and then click the play button
-1. Wait for it to build and drop you into the breakpoint
+1. In the terminal run the test task you are debugging e.g. `yarn test:unit tests/unit/my.spec.js`
 
 ## Dependency updates
 
